@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # portique : serveur (Rust) + front wasm (Leptos, trunk) dans une image Debian minimale.
 
-FROM rust:1.100.0-slim-trixie AS build
+FROM rust:1.100.1-slim-trixie AS build
 RUN apt-get update && apt-get install -y --no-install-recommends perl make pkg-config curl openssl \
  && rm -rf /var/lib/apt/lists/* \
  && rustup target add wasm32-unknown-unknown \

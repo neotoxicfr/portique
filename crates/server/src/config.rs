@@ -289,6 +289,19 @@ mod tests {
     }
 
     #[test]
+    fn trusted_proxies_refuse_leading_zero_octets() {
+        for proxies in ["010.0.0.0/8", "010.0.0.1"] {
+            let env = [
+                ("PORTIQUE_PUBLIC_URL", "https://rdp.example.com"),
+                ("PORTIQUE_MASTER_KEY", KEY),
+                ("PORTIQUE_AUTH_MODE", "proxy"),
+                ("PORTIQUE_TRUSTED_PROXIES", proxies),
+            ];
+            assert!(Config::from_env(&env).is_err(), "{proxies} : octal ou décimal, ambigu");
+        }
+    }
+
+    #[test]
     fn machine_keys_long_and_distinct() {
         let long = "0123456789abcdef0123456789abcdef";
         let with = |status: &'static str, wake: &'static str| {

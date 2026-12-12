@@ -209,6 +209,9 @@ pub async fn connect(target: &Target, pinned: Option<[u8; 32]>) -> Result<Connec
     }
     timings.x224 = lap();
 
+    // rustls 0.23.48 déprécie ring faute d'échange post-quantique ; aws-lc-rs imposerait une
+    // compilation C (cmake) dans les deux images pour un certificat du PC déjà épinglé.
+    #[expect(deprecated, reason = "ring reste le fournisseur, voir ci-dessus")]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let config = rustls::ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()

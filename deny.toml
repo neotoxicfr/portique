@@ -6,12 +6,7 @@ targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "wasm32-unkn
 
 [advisories]
 # Chaque exception dit pourquoi elle n'est pas atteignable.
-ignore = [
-    # rsa 0.10 (Marvin, timing sur le déchiffrement/la signature RSA), aucun correctif publié.
-    # Seul russh l'utilise, côté client SSH : vérification de la clé publique de l'hôte, aucune clé
-    # privée RSA chez nous.
-    { id = "RUSTSEC-2023-0071", reason = "rsa via russh : clé publique de l'hôte seulement, aucune clé privée RSA" },
-]
+ignore = []
 
 [licenses]
 # Licences permissives, plus MPL-2.0 (webauthn-rs : copyleft par fichier, sources non modifiées).

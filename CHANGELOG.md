@@ -6,6 +6,11 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [S
 
 ### Sécurité
 
+- `russh` 0.65.4, qui corrige plusieurs failles côté client SSH. Un serveur malveillant pouvait faire grossir la
+  mémoire sans limite avant l'authentification, faire accepter une clé d'hôte d'un autre algorithme que celui
+  négocié, ou répondre pour des canaux qui n'attendaient rien.
+- `rsa` 0.10.0 (RUSTSEC-2023-0071, attaque Marvin) : calculs en temps constant ; l'exception de `deny.toml` est
+  retirée.
 - `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620, non atteignable : le calcul AVX-512 n'est jamais activé).
 - `serde_json` 1.0.157 (RUSTSEC-2026-0649 et RUSTSEC-2026-0650 : validation de `RawValue`, débordement de pile sur
   une entrée très imbriquée).

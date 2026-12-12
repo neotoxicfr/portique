@@ -2,6 +2,24 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions : [SemVer](https://semver.org/lang/fr/).
 
+## [v0.5.3] - 2026-12-12
+
+### Sécurité
+
+- `curve25519-dalek` 5.1.0 (RUSTSEC-2026-0620, non atteignable : le calcul AVX-512 n'est jamais activé).
+- `serde_json` 1.0.157 (RUSTSEC-2026-0649 et RUSTSEC-2026-0650 : validation de `RawValue`, débordement de pile sur
+  une entrée très imbriquée).
+- `p521` 0.14.1 et `ecdsa` 0.17.1 (RUSTSEC-2026-0662). Portique ne signe qu'avec des clés Ed25519 : aucune clé
+  à renouveler.
+
+### Modifié
+
+- `rustls` 0.23.48 : l'échange de clés préfère P-384 à X25519. ring reste le fournisseur du client RDP.
+- `ipnet` 2.12.3 : une plage de `PORTIQUE_TRUSTED_PROXIES` dont un octet commence par un zéro (`010.0.0.0/8`)
+  bloque le démarrage, comme le faisait déjà une adresse seule.
+- Image construite avec Rust 1.100.1 ; `anyhow`, `sha2`, `serde`, `pin-project-lite` à jour, versions retirées
+  remplacées.
+
 ## [v0.5.2] - 2026-11-28
 
 ### Ajouté

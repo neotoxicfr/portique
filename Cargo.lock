@@ -865,7 +865,7 @@ dependencies = [
  "p521",
  "pbkdf2",
  "pkcs8",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rsa",
  "sec1",
  "serde",
@@ -2543,7 +2543,7 @@ checksum = "93e7820bc0a80a0238e650327316f929ba18d5be054b647490a3a6a339f3e7c0"
 dependencies = [
  "num-integer",
  "num-traits",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_core 0.10.1",
 ]
 
@@ -2673,7 +2673,7 @@ dependencies = [
  "delegate",
  "futures",
  "log",
- "rand 0.10.4",
+ "rand 0.10.5",
  "sha2 0.11.3",
  "thiserror 2.0.21",
  "tokio",
@@ -2914,7 +2914,7 @@ dependencies = [
  "ipnet",
  "portique-proto",
  "qrcode",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rdp-auth",
  "rdp-connect",
  "russh",
@@ -3112,9 +3112,9 @@ dependencies = [
 
 [[package]]
 name = "rand"
-version = "0.10.4"
+version = "0.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8f6fa277c67e6ea590466f04c3fe82cb509f0864fe470643e5570de9514a9b11"
+checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "chacha20",
  "getrandom 0.4.3",
@@ -3188,7 +3188,7 @@ version = "0.5.3"
 name = "rdp-connect"
 version = "0.5.3"
 dependencies = [
- "rand 0.10.4",
+ "rand 0.10.5",
  "rdp-auth",
  "rdp-pdu",
  "rustls",
@@ -3447,7 +3447,7 @@ dependencies = [
  "pkcs5",
  "pkcs8",
  "polyval",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_core 0.10.1",
  "ring",
  "rsa",
@@ -4165,7 +4165,7 @@ dependencies = [
  "log",
  "md-5",
  "memchr",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "serde_json",
  "sha2 0.11.3",
@@ -4618,7 +4618,7 @@ dependencies = [
  "constant_time_eq",
  "hmac",
  "percent-encoding",
- "rand 0.10.4",
+ "rand 0.10.5",
  "serde",
  "sha1 0.11.0",
  "sha2 0.11.3",
@@ -5068,7 +5068,7 @@ dependencies = [
  "der-parser",
  "hex",
  "nom",
- "rand 0.10.4",
+ "rand 0.10.5",
  "rand_chacha 0.10.0",
  "serde",
  "serde_cbor_2",
